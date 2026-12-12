@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BiteBridge – AI-Powered Surplus Food Rescue & Redistribution</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="logo" href="#home" data-nav="home">Bite<i>Bridge</i></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home" data-nav="home" class="nav-home-link"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a>
+        <a href="#explore" data-nav="explore">Explore Meals</a>
+        <a href="#dashboard" data-nav="dashboard" id="nav-dashboard-link">Dashboard</a>
+        <a href="#agents" data-nav="agents">AI Agents</a>
+        <a href="#impact" data-nav="impact">Impact</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark mode">🌓</button>
+        <button type="button" class="icon-btn hidden" id="notif-btn" aria-label="Notifications" title="Notifications">
+          🔔 <span class="badge-count hidden" id="notif-badge">0</span>
+        </button>
+        <button type="button" class="btn sm hidden" id="report-btn">Report Issue</button>
+        <div id="auth-controls"></div>
+        <button type="button" class="hamburger-btn" id="menu-toggle" aria-label="Open account menu" aria-expanded="false" aria-controls="account-drawer">
+          <span class="hb-line"></span>
+          <span class="hb-line"></span>
+          <span class="hb-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SLIDE-IN ACCOUNT & MENU DRAWER -->
+  <div id="account-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="account-drawer" class="account-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-heading" aria-hidden="true" tabindex="-1">
+    <div id="account-drawer-content" class="drawer-inner"></div>
+  </aside>
+
+  <main id="app-main">
+    <!-- HOME / LANDING + QUICK DISCOVERY -->
+    <section id="view-home" class="view-section hp-root">
+      <!-- Subtle animated ambient shapes -->
+      <div class="hp-ambient" aria-hidden="true">
+        <span class="hp-orb hp-orb-1"></span>
+        <span class="hp-orb hp-orb-2"></span>
+      </div>
+
+      <div class="wrap">
+        <!-- HERO SECTION -->
+        <div class="hp-hero">
+          <div class="hp-hero-copy hp-enter">
+            <span class="hp-eyebrow"><span class="hp-pulse-dot" aria-hidden="true"></span> AI-Powered Surplus Food Rescue</span>
+            <h1 class="hp-title">Good Food Deserves a Second Chance.</h1>
+            <p class="hp-sub">Connecting surplus meals with people who need them through intelligent food rescue — empowering kitchens, students, families, and verified NGOs.</p>
+            <div class="btns">
+              <button type="button" class="btn p hp-btn-lift" data-go-view="explore">Explore Surplus Meals</button>
+              <button type="button" class="btn hp-btn-lift" id="hero-role-cta">Share or Rescue Food</button>
+              <button type="button" class="btn hp-btn-lift" data-go-view="impact">Live AI &amp; Impact</button>
+            </div>
+
+            <!-- Live Real-Data Stats Strip (populated strictly from backend DB) -->
+            <div class="hp-stats" aria-label="Live platform statistics">
+              <div class="hp-stat">
+                <strong id="hp-stat-meals" data-target="0">—</strong>
+                <span>Verified Meals Rescued</span>
+              </div>
+              <div class="hp-stat">
+                <strong id="hp-stat-listings" data-target="0">—</strong>
+                <span>Active Surplus Listings</span>
+              </div>
+              <div class="hp-stat">
+                <strong id="hp-stat-partners" data-target="0">—</strong>
+                <span>Providers &amp; Verified NGOs</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D Food Photography & Floating Animated Composition -->
+          <div class="hp-stage hp-enter hp-enter-delay" id="hp-hero-stage" aria-label="Interactive visual showcase of Indian surplus meals">
+            <svg class="hp-connect-svg" viewBox="0 0 420 420" aria-hidden="true">
+              <path d="M40 310 C 120 220, 270 250, 360 95" fill="none" stroke="url(#hpLineGrad)" stroke-width="2.5" stroke-dasharray="6 8" class="hp-flow-path" />
+              <defs>
+                <linearGradient id="hpLineGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#C5F36B" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#16845B" stop-opacity="0.85" />
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <!-- Main Hero Indian Thali Photo Container -->
+            <div class="hp-main-frame" data-parallax="14">
+              <img src="/assets/hero-thali.jpg" alt="Fresh Indian vegetarian thali in a sustainable meal container with rice, dal, chapatis, and curry" loading="eager" onerror="this.style.display='none'">
+              <div class="hp-frame-caption">
+                <span class="badge veg">Fresh Surplus Batch</span>
+                <span>Eco-packed · Ready for rescue</span>
+              </div>
+            </div>
+
+            <!-- Floating Meal Box Card -->
+            <div class="hp-float-card hp-fc-top" data-parallax="24">
+              <img src="/assets/meal-box.jpg" alt="Freshly packed Indian rice and curry meal boxes" loading="lazy" onerror="this.style.display='none'">
+              <div>
+                <strong>Hot Pulao &amp; Dal Box</strong>
+                <span class="meta">AI Smart Match · Nearby</span>
+              </div>
+            </div>
+
+            <!-- Floating Bakery & Fruits Card -->
+            <div class="hp-float-card hp-fc-bottom" data-parallax="-18">
+              <img src="/assets/bakery-fruits.jpg" alt="Fresh bakery sandwiches and seasonal fruits" loading="lazy" onerror="this.style.display='none'">
+              <div>
+                <strong>Bakery &amp; Fresh Fruit</strong>
+                <span class="meta">Zero-waste redistribution</span>
+              </div>
+            </div>
+
+            <!-- Floating Location Marker -->
+            <div class="hp-loc-pin" data-parallax="10">
+              <span class="hp-pulse-dot" aria-hidden="true"></span>
+              <span>Nearby Kitchen → Consumer / NGO</span>
+            </div>
+
+            <!-- Subtle Botanical & Grain Accents -->
+            <span class="hp-leaf hp-leaf-1" aria-hidden="true">🌿</span>
+            <span class="hp-leaf hp-leaf-2" aria-hidden="true">🌾</span>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE CALCULATOR + TWO CORE PATHWAYS -->
+        <div class="hp-showcase hp-reveal">
+          <aside class="demo hp-calc-card" aria-label="Illustrative cost breakdown example">
+            <span class="tag">Illustrative Calculator (Not a Live Listing)</span>
+            <div class="hp-calc-photo">
+              <img src="/assets/meal-box.jpg" alt="Sample Indian surplus meal container" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <h3>Example: Veg Thali Contribution</h3>
+            <div class="row"><span>Typical mess surplus batch</span><span>Collection window: <b id="demo-cd">2h 00m</b></span></div>
+            <div class="seg" role="group" aria-label="Collection method">
+              <button type="button" id="demo-pk" aria-pressed="true">Free self-pickup</button>
+              <button type="button" id="demo-dl" aria-pressed="false">Delivery</button>
+            </div>
+            <div id="demo-dist" hidden>
+              <div class="row"><label for="demo-km">Distance</label><span id="demo-kmv">2 km</span></div>
+              <input id="demo-km" type="range" min="1" max="5" value="2">
+            </div>
+            <div class="total"><span id="demo-tot">₹30</span><small>food contribution + distance fee</small></div>
+            <p class="note">Illustrative formula only; actual prices are set by each food provider.</p>
+          </aside>
+
+          <div class="hp-pathways">
+            <div class="fcard hp-fcard-photo" style="--g:#16845B">
+              <img class="hp-bg-img" src="/assets/hero-thali.jpg" alt="" loading="lazy" aria-hidden="true" onerror="this.style.display='none'">
+              <div class="hp-fcard-overlay"></div>
+              <div class="hp-fcard-content">
+                <span class="badge status">For Students &amp; Families</span>
+                <h3>Affordable Meals</h3>
+                <p>Browse verified live listings, view transparent AI matching reasons, and reserve with an instant OTP/QR pickup pass.</p>
+                <button type="button" class="btn p hp-btn-lift" data-go-view="explore">Explore Live Meals</button>
+              </div>
+            </div>
+            <div class="fcard hp-fcard-photo" style="--g:#123D32">
+              <img class="hp-bg-img" src="/assets/bakery-fruits.jpg" alt="" loading="lazy" aria-hidden="true" onerror="this.style.display='none'">
+              <div class="hp-fcard-overlay"></div>
+              <div class="hp-fcard-content">
+                <span class="badge status">For Kitchens &amp; NGOs</span>
+                <h3>Redistribute Surplus</h3>
+                <p>List surplus portions at a nominal price or donate free batches directly to verified NGOs before deadlines expire.</p>
+                <button type="button" class="btn p hp-btn-lift" id="fc-provider-btn">Open Provider / NGO Flow</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE HOW IT WORKS JOURNEY -->
+        <div class="hp-journey hp-reveal" aria-label="How BiteBridge food rescue works">
+          <div class="hp-sec-head">
+            <div>
+              <span class="hp-eyebrow">End-to-End Rescue Flow</span>
+              <h2>From Kitchen Surplus to Nourishment</h2>
+            </div>
+            <p class="lead">Food Provider → BiteBridge AI → Nearby Consumer / NGO, verified at collection.</p>
+          </div>
+
+          <div class="hp-journey-track">
+            <div class="hp-journey-line" aria-hidden="true"><span class="hp-journey-runner"></span></div>
+            <article class="card hp-step-card is-active" data-hp-step="0">
+              <div class="hp-step-num">01</div>
+              <img class="hp-step-thumb" src="/assets/hero-thali.jpg" alt="Food provider preparing surplus thali" loading="lazy" onerror="this.style.display='none'">
+              <h3>Food Provider Lists Surplus</h3>
+              <p>Restaurants, hostels, messes, and events add photos, servings, preparation time, allergens, and collection deadlines.</p>
+            </article>
+            <article class="card hp-step-card" data-hp-step="1">
+              <div class="hp-step-num">02</div>
+              <img class="hp-step-thumb" src="/assets/meal-box.jpg" alt="BiteBridge AI matching surplus meal boxes" loading="lazy" onerror="this.style.display='none'">
+              <h3>BiteBridge AI Matches &amp; Alerts</h3>
+              <p>Our five specialized agents score proximity, urgency, affordability, and nutrition while alerting nearby users and NGOs.</p>
+            </article>
+            <article class="card hp-step-card" data-hp-step="2">
+              <div class="hp-step-num">03</div>
+              <img class="hp-step-thumb" src="/assets/bakery-fruits.jpg" alt="Verified meal collection by consumer or NGO" loading="lazy" onerror="this.style.display='none'">
+              <h3>Nearby Consumer / NGO Collects</h3>
+              <p>Atomic reservations prevent overselling; OTP/QR collection verification records real impact on the live dashboard.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- FIVE SPECIALIZED AI AGENTS SHOWCASE -->
+        <div class="hp-agents hp-reveal" aria-label="Five BiteBridge AI agents">
+          <div class="hp-sec-head">
+            <div>
+              <span class="hp-eyebrow">Central BiteBridge Intelligence</span>
+              <h2>Five Specialized AI Agents</h2>
+            </div>
+            <button type="button" class="btn hp-btn-lift" data-go-view="agents">Inspect Live Agent Telemetry</button>
+          </div>
+
+          <div class="hp-agent-grid">
+            <article class="card hp-agent-card">
+              <div class="row"><strong>1. Surplus Prediction</strong><span class="badge status" data-hp-agent="surplus-prediction">Checking…</span></div>
+              <p class="meta">Analyzes provider history, weekdays, and meal windows to forecast surplus and support provider corrections.</p>
+            </article>
+            <article class="card hp-agent-card">
+              <div class="row"><strong>2. Smart Matching</strong><span class="badge status" data-hp-agent="smart-matching">Checking…</span></div>
+              <p class="meta">Ranks active listings by distance, collection urgency, affordability, and dietary preference with clear reasons.</p>
+            </article>
+            <article class="card hp-agent-card">
+              <div class="row"><strong>3. Intelligent Alert</strong><span class="badge status" data-hp-agent="urgency-alert">Checking…</span></div>
+              <p class="meta">Prioritizes time-sensitive batches, dispatches deadline alerts, and blocks expired listings automatically.</p>
+            </article>
+            <article class="card hp-agent-card">
+              <div class="row"><strong>4. Impact Analytics</strong><span class="badge status" data-hp-agent="impact-analytics">Checking…</span></div>
+              <p class="meta">Measures verified OTP/QR collections, rescued meals, and documented kg/CO2e environmental savings.</p>
+            </article>
+            <article class="card hp-agent-card">
+              <div class="row"><strong>5. NutriLife AI</strong><span class="badge status" data-hp-agent="nutrilife">Checking…</span></div>
+              <p class="meta">Surfaces verified ingredients, food groups, and potential allergens while disclosing missing data honestly.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPLORE MEALS VIEW -->
+    <section id="view-explore" class="view-section hidden">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Explore Live Surplus Meals</h2>
+            <p class="lead">Real-time listings prioritized by collection urgency, distance, affordability, and dietary preference.</p>
+          </div>
+          <div class="btns" style="margin-top:0">
+            <button type="button" class="btn" id="exp-loc-btn">Use My Location</button>
+            <button type="button" class="btn p" id="exp-ai-btn">Smart AI Match</button>
+            <button type="button" class="btn" id="exp-nutri-btn">Ask NutriLife AI</button>
+          </div>
+        </div>
+
+        <div class="filter-bar card">
+          <div class="tb">
+            <div>
+              <label for="f-q">Search</label>
+              <input id="f-q" type="search" placeholder="Meal, provider, ingredient, or area">
+            </div>
+            <div>
+              <label for="f-cat">Category</label>
+              <select id="f-cat">
+                <option value="">All Categories</option>
+                <option value="Veg">Veg</option>
+                <option value="Non-Veg">Non-Veg</option>
+                <option value="Vegan">Vegan</option>
+                <option value="Bakery">Bakery</option>
+                <option value="Beverage">Beverage</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-price">Max Price (₹)</label>
+              <input id="f-price" type="number" min="0" placeholder="Any">
+            </div>
+            <div>
+              <label for="f-km">Distance</label>
+              <select id="f-km">
+                <option value="">Any distance</option>
+                <option value="1">Within 1 km</option>
+                <option value="3">Within 3 km</option>
+                <option value="5">Within 5 km</option>
+                <option value="10">Within 10 km</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-urg">Urgency</label>
+              <select id="f-urg">
+                <option value="">All urgency levels</option>
+                <option value="High Urgency">High Urgency (&le; 1h)</option>
+                <option value="Moderate">Moderate (1–3h)</option>
+                <option value="Normal">Normal (&gt; 3h)</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-sort">Sort by</label>
+              <select id="f-sort">
+                <option value="soon">Ending soonest</option>
+                <option value="urgent">Highest urgency</option>
+                <option value="near">Nearest distance</option>
+                <option value="price">Lowest price</option>
+              </select>
+            </div>
+          </div>
+          <div class="filter-foot">
+            <label class="ck"><input type="checkbox" id="f-avail" checked> Available &amp; non-expired only</label>
+            <span class="meta" id="exp-loc-status">Location: not set (set location for exact km distances)</span>
+          </div>
+        </div>
+
+        <div id="smart-match-panel" class="card ai-panel hidden"></div>
+        <div id="explore-grid" class="mg"></div>
+      </div>
+    </section>
+
+    <!-- ROLE DASHBOARD VIEW -->
+    <section id="view-dashboard" class="view-section hidden">
+      <div class="wrap" id="dashboard-root"></div>
+    </section>
+
+    <!-- AI AGENTS CONTROL CENTRE VIEW -->
+    <section id="view-agents" class="view-section hidden">
+      <div class="wrap" id="agents-root"></div>
+    </section>
+
+    <!-- AI & IMPACT ANALYTICS VIEW -->
+    <section id="view-impact" class="view-section hidden">
+      <div class="wrap" id="impact-root"></div>
+    </section>
+  </main>
+
+  <!-- MOVABLE LIVE FOOD POP-UP -->
+  <aside id="food-popup" class="food-popup hidden" aria-label="Movable live surplus food alert">
+    <div id="food-popup-handle" class="food-popup-head" title="Drag to move anywhere">
+      <span class="food-popup-drag">⋮⋮ Live Surplus Pop-Up</span>
+      <div class="food-popup-ctrls">
+        <button type="button" id="food-popup-prev" aria-label="Previous meal" title="Previous meal">‹</button>
+        <button type="button" id="food-popup-next" aria-label="Next meal" title="Next meal">›</button>
+        <button type="button" id="food-popup-close" aria-label="Minimize food pop-up" title="Minimize">×</button>
+      </div>
+    </div>
+    <div id="food-popup-body" class="food-popup-body"></div>
+  </aside>
+  <button type="button" id="food-popup-reopen" class="food-popup-reopen hidden" aria-label="Show live food pop-up">
+    <span class="food-bob" aria-hidden="true">🍛</span> Live Food Pop-Up
+  </button>
+
+  <footer>
+    <div class="wrap">BiteBridge · AI-Powered Affordable Surplus Food Rescue &amp; Redistribution Platform</div>
+  </footer>
+
+  <!-- REUSABLE MODAL -->
+  <dialog id="app-dialog" aria-labelledby="dlg-title">
+    <div id="dlg-content"></div>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
